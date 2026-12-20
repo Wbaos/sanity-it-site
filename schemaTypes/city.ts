@@ -281,6 +281,21 @@ export default defineType({
       options: { sortable: true },
     }),
 
+    // VIDEOS — reuses the serviceVideo object type defined with the
+    // service videos field, so a city video has the same shape as a
+    // service video: title, caption, video file and poster image. On
+    // the website the videos lead the Our Work gallery, ahead of the
+    // photos.
+    defineField({
+      name: "videos",
+      title: "Videos",
+      type: "array",
+      description:
+        "Short videos of real work in this city. They play first in the Our Work gallery on the website, ahead of the photos.",
+      of: [{ type: "serviceVideo" }],
+      options: { sortable: true },
+    }),
+
     // META (ENGLISH)
     defineField({
       name: "metaTitle",
